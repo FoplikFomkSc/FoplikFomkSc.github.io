@@ -32,7 +32,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Фоновая сетка */
         .background-grid {
             position: fixed;
             top: 0; left: 0;
@@ -62,7 +61,6 @@
             padding: 0 24px;
         }
 
-        /* Хедер */
         header {
             padding: 20px 0;
             border-bottom: 1px solid var(--border-color);
@@ -104,7 +102,6 @@
             align-items: center;
         }
 
-        /* Переключатель языков */
         .lang-switch {
             display: flex;
             background: var(--card-bg);
@@ -160,7 +157,6 @@
 
         .social-btn svg { width: 14px; height: 14px; }
 
-        /* Главный экран */
         .hero {
             padding: 120px 0 80px;
             text-align: center;
@@ -218,7 +214,6 @@
             box-shadow: 0 8px 30px var(--primary-glow);
         }
 
-        /* Секция проектов */
         .projects-section {
             padding: 80px 0;
             border-top: 1px solid var(--border-color);
@@ -316,7 +311,6 @@
             background: rgba(129, 140, 248, 0.1);
         }
 
-        /* Аккордеон чейнджлога */
         .changelog-group {
             display: flex;
             flex-direction: column;
@@ -373,7 +367,7 @@
             transition: max-height 0.4s ease;
         }
 
-        .changelog-item.open .changelog-content { max-height: 2000px; }
+        .changelog-item.open .changelog-content { max-height: 4000px; }
 
         .changelog-inner {
             padding: 16px;
@@ -402,8 +396,13 @@
         }
 
         .changelog-inner strong { color: var(--text-main); }
+        .changelog-inner code {
+            background: rgba(255,255,255,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+        }
 
-        /* Кнопка копирования */
         .copy-btn {
             background: transparent;
             border: 1px solid var(--border-color);
@@ -431,7 +430,6 @@
             background: rgba(74, 222, 128, 0.1);
         }
 
-        /* Футер */
         footer {
             border-top: 1px solid var(--border-color);
             padding: 40px 0;
@@ -457,7 +455,6 @@
 
         .footer-links a:hover { color: var(--text-main); }
 
-        /* Toast уведомление */
         .toast {
             position: fixed;
             bottom: 24px;
@@ -558,18 +555,18 @@
                     <p data-i18n="blr_desc">Мой текущий игровой проект. Динамичный экшен с уникальными бойцами и механиками.</p>
                     
                     <div class="changelog-group">
-                        <!-- v0.0.5 -->
+                        <!-- v0.0.2 -->
                         <div class="changelog-item open">
                             <div class="changelog-header" onclick="toggleChangelog(this)">
                                 <div>
-                                    <span class="changelog-version">BLR Alpha v0.0.5</span>
+                                    <span class="changelog-version">BLR Alpha v0.0.2</span>
                                     <span class="changelog-date" data-i18n="date_today">Сегодня</span>
                                 </div>
                                 <span class="changelog-toggle">▾</span>
                             </div>
                             <div class="changelog-content">
                                 <div class="changelog-inner">
-                                    <ul data-i18n="changelog_005">
+                                    <ul data-i18n="changelog_002">
                                         <!-- заполняется через JS -->
                                     </ul>
                                 </div>
@@ -662,25 +659,53 @@
                 no_releases: 'Пока нет релизов',
                 no_beta: 'Пока нет бета-версий',
                 footer_copy: '© 2026 FoplikFomk. Сделано на GitHub Pages.',
-                changelog_005: [
-                    '<strong>Анимация</strong> бойца теперь в меню и в панели деталей. Новая GIF-система на SkiaSharp. Если GIF нет, ничего не ломается.',
+                changelog_002: [
+                    '<strong>Анимация</strong> бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы <code>{id}_anim.gif</code>. Если GIF нет, ничего не ломается.',
                     'Оверлей анимации в меню больше не накладывает бойцов друг на друга.',
                     'Панели стали непрозрачными.',
-                    'Добавлена кнопка «← НАЗАД» и выбор способности на E и пассивки. Выбор гаджета убран, на F у каждого бойца один гаджет.',
+                    'В панели деталей добавлены кнопка «← НАЗАД» и выбор способности на E (ability1 или ability2) и пассивки. Выбор гаджета убран, на F у каждого бойца один гаджет.',
                     'Иконки <code>{id}_icon.png</code> стоят на карточках бойцов.',
-                    'SelectedAbilityId сохраняется локально и в Firestore. Исправлено чтение профиля.',
-                    '<strong>Прузек:</strong> «Прошивка» заменена на самонаведение. Убрана полная зарядка ульты за 3 попадания. Починена пассивка лечения. Баг онлайн: нажатие Q без заряда больше не включает невидимость.',
-                    '<strong>Брукс:</strong> Прыжок гладиатора длится 0,8 сек, до 5 клеток, через стены, урон 800. Боевая арена получила выезжающие стены и урон 500. Пассивка «Огонёк» работает по стенам. Бот ослаблен.',
-                    '<strong>Рейко (новый боец):</strong> Рикошет без лимита, каждый третий выстрел оглушает. Ульта до смерти цели. «Не убежишь» с самонаведением. Конденсатор: F, затем ПКМ. Пассивки «Высокое напряжение» и «Цепной заряд».',
+                    'SelectedAbilityId сохраняется локально и в Firestore. Исправлено чтение профиля: боец, пассивка и гаджет больше не сбрасываются после перезапуска.',
+                    '<strong>Прузек:</strong> «Прошивка» заменена на самонаведение («Homing»).',
+                    '<strong>Прузек:</strong> Убрана полная зарядка ульты за 3 попадания.',
+                    '<strong>Прузек:</strong> Починена пассивка лечения: в UpdateFighter не вызывался OnUpdate.',
+                    '<strong>Прузек:</strong> Баг онлайн: нажатие Q без заряда больше не включает невидимость у соперника.',
+                    '<strong>Брукс:</strong> Прыжок гладиатора теперь длится 0,8 сек, до 5 клеток, через стены, с уроном 800 при приземлении.',
+                    '<strong>Брукс:</strong> Боевая арена получила выезжающие стены, толкание к центру, отбрасывание снаружи и урон 500.',
+                    '<strong>Брукс:</strong> Пассивка «Огонёк» работает по стенам арены.',
+                    '<strong>Брукс:</strong> Бот ослаблен: реже решает, делает паузы между сериями.',
+                    '<strong>Рейко (новый боец):</strong> ReikoDef и ReikoBot.',
+                    '<strong>Рейко:</strong> Рикошет без лимита, каждый третий выстрел оглушает.',
+                    '<strong>Рейко:</strong> Метка: ульта до смерти цели, «Быстрая метка» на 5 сек.',
+                    '<strong>Рейко:</strong> «Не убежишь» с самонаведением после рикошета.',
+                    '<strong>Рейко:</strong> Конденсатор: F, затем ПКМ, отпустил и выстрел.',
+                    '<strong>Рейко:</strong> Пассивки «Высокое напряжение» и «Цепной заряд».',
+                    '<strong>Рейко:</strong> Карточка и детали в панели выбора, бот в BotPool, ПКМ передаётся в онлайн-пакете.',
                     'Скорость всех бойцов снижена на 15%.',
                     'Карта увеличена вдвое (64×36 клеток), стены склеены в большие прямоугольники.',
                     'Камера следует за игроком и приближена, прицел считается через камеру.',
                     'Матч длится 10 минут. Побеждает тот, у кого больше киллов, при равенстве ничья.',
-                    'Возрождение через 3 сек. После 3 сек без урона HP восстанавливается на 5% в секунду.',
+                    'Возрождение через 3 сек.',
+                    'После 3 сек без урона HP восстанавливается на 5% в секунду.',
                     'Вверху экрана показаны киллы и таймер, при смерти отсчёт возрождения.',
                     'Сервер (Program.cs) обновлён: киллы, респавн, таймер матча, DRAW, KILLS. NetworkManager получил события Draw и KillsChanged.',
                     'Убран пакет SkiaSharp.Views.Uno, который ломал генерацию XAML.',
-                    'Исправлены ошибки в DrawWalls и скобки в BattlePanel.'
+                    'Исправлены ошибки в DrawWalls и скобки в BattlePanel.',
+                    'Исправлено чтение дат профиля из Firestore (createdAt, lastStreakClaimDate, nicknameLastChangedAt, lastLoginDate, lastActiveAt).',
+                    'NormalizeProfile больше не сбрасывает Рейко на Прузека. Проверка идёт по FighterRegistry.',
+                    'В новом профиле исправлено значение с «pruzhek» на «pruzek».',
+                    'Ежедневная серия: награда раз в сутки по UTC, время с серверов Google (ServerClock).',
+                    'Без связи с сервером награда не выдаётся, кнопка CLAIM неактивна.',
+                    'Пропущенный день обнуляет серию.',
+                    'Смена ника: окно с вводом вместо заглушки, бесплатно раз в 30 дней (первая бесплатно).',
+                    'Досрочная смена ника стоит 100 монет.',
+                    'Счётчик боёв: FighterMatches[боец] и TotalMatches растут на 1 после боя (с ботом тоже).',
+                    'Ранг (щит) меняется по порогам (0, 10, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000). RankSystem.cs.',
+                    'Награды за вехи: 10 боёв — 100 монет, 50 боёв — 5 кристаллов, 100 боёв — 1000 монет.',
+                    'Всё сохраняется локально и в облако.',
+                    'PLAYTIME растёт раз в минуту и сохраняется.',
+                    'Ранг и число боёв показываются в панели выбора бойца (на карточке и в деталях) и в главном меню.',
+                    'Правила Firestore (необязательно): доступ только к своему профилю, счётчики не могут уменьшаться.'
                 ],
                 changelog_001: [
                     'Есть меню и функциональный интерфейс.',
@@ -708,25 +733,53 @@
                 no_releases: 'No releases yet',
                 no_beta: 'No beta versions yet',
                 footer_copy: '© 2026 FoplikFomk. Built with GitHub Pages.',
-                changelog_005: [
-                    '<strong>Animation</strong> of the fighter is now in the menu and detail panel. New GIF system on SkiaSharp. If there is no GIF, nothing breaks.',
+                changelog_002: [
+                    '<strong>Fighter animation</strong> is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files <code>{id}_anim.gif</code>. If there is no GIF, nothing breaks.',
                     'The animation overlay in the menu no longer overlaps fighters.',
                     'Panels became opaque.',
-                    'Added a "← BACK" button and a choice of ability on E and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.',
+                    'Added a "← BACK" button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.',
                     'Icons <code>{id}_icon.png</code> are on fighter cards.',
-                    'SelectedAbilityId is saved locally and in Firestore. Fixed profile reading.',
-                    '<strong>Pruzek:</strong> "Firmware" replaced with homing. Removed full ultimate charge for 3 hits. Fixed healing passive. Online bug: pressing Q without charge no longer activates invisibility.',
-                    '<strong>Brooks:</strong> Gladiator jump lasts 0.8 sec, up to 5 cells, through walls, 800 damage. Battle Arena received rising walls and 500 damage. "Fire!" passive works on walls. Bot is weakened.',
-                    '<strong>Reiko (new fighter):</strong> Ricochet without limit, every third shot stuns. Ultimate until target death. "You can\'t run" with homing. Capacitor: F, then RMB. Passives "High Voltage" and "Chain Charge".',
+                    'SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.',
+                    '<strong>Pruzek:</strong> "Firmware" replaced with homing ("Homing").',
+                    '<strong>Pruzek:</strong> Removed full ultimate charge for 3 hits.',
+                    '<strong>Pruzek:</strong> Fixed healing passive: OnUpdate was not called in UpdateFighter.',
+                    '<strong>Pruzek:</strong> Online bug: pressing Q without charge no longer activates invisibility for the opponent.',
+                    '<strong>Brooks:</strong> Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.',
+                    '<strong>Brooks:</strong> Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.',
+                    '<strong>Brooks:</strong> "Fire!" passive works on arena walls.',
+                    '<strong>Brooks:</strong> Bot is weakened: decides less often, takes pauses between series.',
+                    '<strong>Reiko (new fighter):</strong> ReikoDef and ReikoBot.',
+                    '<strong>Reiko:</strong> Ricochet without limit, every third shot stuns.',
+                    '<strong>Reiko:</strong> Mark: ultimate until target death, "Quick Mark" for 5 sec.',
+                    '<strong>Reiko:</strong> "You can\'t run" with homing after ricochet.',
+                    '<strong>Reiko:</strong> Capacitor: F, then RMB, release and shoot.',
+                    '<strong>Reiko:</strong> Passives "High Voltage" and "Chain Charge".',
+                    '<strong>Reiko:</strong> Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.',
                     'Speed of all fighters reduced by 15%.',
                     'Map doubled (64×36 cells), walls merged into large rectangles.',
                     'Camera follows the player and is zoomed in, crosshair is calculated through the camera.',
                     'Match lasts 10 minutes. The one with more kills wins, draw in case of equality.',
-                    'Respawn after 3 sec. After 3 sec without damage, HP regenerates at 5% per second.',
+                    'Respawn after 3 sec.',
+                    'After 3 sec without damage, HP regenerates at 5% per second.',
                     'Kills and timer are shown at the top of the screen, respawn countdown on death.',
                     'Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.',
                     'Removed SkiaSharp.Views.Uno package which was breaking XAML generation.',
-                    'Fixed bugs in DrawWalls and brackets in BattlePanel.'
+                    'Fixed bugs in DrawWalls and brackets in BattlePanel.',
+                    'Fixed reading profile dates from Firestore (createdAt, lastStreakClaimDate, nicknameLastChangedAt, lastLoginDate, lastActiveAt).',
+                    'NormalizeProfile no longer resets Reiko to Pruzek. Check is done via FighterRegistry.',
+                    'Fixed default value in new profile from "pruzhek" to "pruzek".',
+                    'Daily streak: reward once per day by UTC, time from Google servers (ServerClock).',
+                    'No reward without server connection, CLAIM button disabled.',
+                    'Missed day resets the streak.',
+                    'Nickname change: input window instead of placeholder, free once every 30 days (first free).',
+                    'Early nickname change costs 100 coins.',
+                    'Match counter: FighterMatches[fighter] and TotalMatches increase by 1 after a match (bot too).',
+                    'Rank (shield) changes by thresholds (0, 10, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000). RankSystem.cs.',
+                    'Milestone rewards: 10 matches — 100 coins, 50 matches — 5 crystals, 100 matches — 1000 coins.',
+                    'Everything is saved locally and in the cloud.',
+                    'PLAYTIME increases every minute and is saved.',
+                    'Rank and match count are shown in the fighter selection panel (on the card and in details) and in the main menu.',
+                    'Firestore rules (optional): access only to own profile, counters cannot decrease.'
                 ],
                 changelog_001: [
                     'There is a menu and a functional UI.',
@@ -737,22 +790,18 @@
 
         let currentLang = localStorage.getItem('lang') || 'ru';
 
-        // Применение языка
         function applyLang(lang) {
             currentLang = lang;
             localStorage.setItem('lang', lang);
             document.documentElement.lang = lang;
 
-            // Кнопки языка
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
 
-            // Простые текстовые элементы
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.dataset.i18n;
                 if (translations[lang][key] && typeof translations[lang][key] === 'string') {
-                    // Для заголовка с <br> используем innerHTML
                     if (key === 'hero_title') {
                         el.innerHTML = translations[lang][key];
                     } else {
@@ -761,8 +810,7 @@
                 }
             });
 
-            // Списки чейнджлога
-            renderChangelogList('changelog_005', translations[lang].changelog_005);
+            renderChangelogList('changelog_002', translations[lang].changelog_002);
             renderChangelogList('changelog_001', translations[lang].changelog_001);
         }
 
@@ -776,13 +824,11 @@
             applyLang(lang);
         }
 
-        // Аккордеон
         function toggleChangelog(header) {
             const item = header.parentElement;
             item.classList.toggle('open');
         }
 
-        // Копирование ссылки
         function copyLink(url) {
             navigator.clipboard.writeText(url).then(() => {
                 showToast(currentLang === 'ru' ? 'Ссылка скопирована!' : 'Link copied!');
@@ -796,7 +842,6 @@
             });
         }
 
-        // Toast
         function showToast(message) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
@@ -804,7 +849,6 @@
             setTimeout(() => toast.classList.remove('show'), 2500);
         }
 
-        // Инициализация
         document.addEventListener('DOMContentLoaded', () => {
             applyLang(currentLang);
         });
