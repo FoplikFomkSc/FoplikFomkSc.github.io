@@ -5,109 +5,119 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoplikFomk — Portfolio</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
 
         :root {
-            --bg-color: #09090b; /* Более глубокий черный */
-            --surface-color: #18181b; /* Цвет карточек */
-            --surface-hover: #27272a;
-            --text-primary: #f4f4f5;
-            --text-secondary: #a1a1aa;
-            --border-color: #27272a;
-            --accent: #ffffff;
+            --bg-color: #000000;
+            --surface-color: #0a0a0a;
+            --surface-hover: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --border-color: #222222;
+            --accent: #5555ff;
+            --accent-glow: rgba(85, 85, 255, 0.2);
             
-            --tag-release-bg: rgba(34, 197, 94, 0.15);
+            --tag-release-bg: rgba(34, 197, 94, 0.1);
             --tag-release-text: #4ade80;
-            --tag-beta-bg: rgba(234, 179, 8, 0.15);
+            --tag-beta-bg: rgba(234, 179, 8, 0.1);
             --tag-beta-text: #facc15;
-            --tag-alpha-bg: rgba(168, 85, 247, 0.15);
+            --tag-alpha-bg: rgba(168, 85, 247, 0.1);
             --tag-alpha-text: #c084fc;
+            
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Inter', -apple-system, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-primary);
             margin: 0;
             padding: 0;
-            line-height: 1.6;
+            line-height: 1.5;
             -webkit-font-smoothing: antialiased;
+            background-image: 
+                linear-gradient(var(--border-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px; /* Сетка на фоне */
+            background-position: center top;
         }
 
         .container {
-            max-width: 840px;
+            max-width: 960px;
             margin: 0 auto;
             padding: 80px 24px;
+            position: relative;
+            background: radial-gradient(circle at top, transparent 0%, var(--bg-color) 70%); /* Затемнение краев сетки */
         }
 
         /* Переключатель языка */
         .lang-switch {
-            position: absolute;
+            position: fixed;
             top: 24px;
             right: 24px;
             background: var(--surface-color);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            padding: 8px 16px;
-            border-radius: 8px;
+            padding: 6px 12px;
+            border-radius: 4px;
             cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
             transition: all 0.2s;
-            font-family: inherit;
+            z-index: 100;
         }
         .lang-switch:hover { 
-            background: var(--surface-hover); 
-            color: var(--text-primary); 
-            border-color: #3f3f46;
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
         }
 
         /* Шапка */
         .hero {
-            margin-bottom: 56px;
+            margin-bottom: 80px;
+            text-align: center;
+            padding: 60px 0;
         }
         h1 { 
-            font-size: 3rem; 
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin: 0 0 16px 0; 
-            color: var(--text-primary);
+            font-size: 4rem; 
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            margin: 0 0 24px 0; 
+            line-height: 1.1;
         }
 
         .about-block {
             font-size: 1.1rem;
             color: var(--text-secondary);
-            margin-bottom: 36px;
-            max-width: 650px;
-            line-height: 1.7;
+            margin: 0 auto 40px auto;
+            max-width: 600px;
         }
 
         /* Соцсети */
         .social-links {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 72px;
+            margin-bottom: 60px;
         }
         .social-btn {
             display: inline-flex;
             align-items: center;
-            padding: 10px 20px;
+            padding: 8px 16px;
             background: var(--surface-color);
             color: var(--text-primary);
             text-decoration: none;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 500;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
             border: 1px solid var(--border-color);
             transition: all 0.2s;
         }
         .social-btn:hover { 
-            background: var(--surface-hover); 
-            border-color: #3f3f46;
-            transform: translateY(-1px);
+            border-color: var(--text-primary);
+            background: var(--surface-hover);
         }
 
         /* Вкладки проектов */
@@ -115,68 +125,79 @@
             display: flex;
             gap: 8px;
             margin-bottom: 40px;
-            overflow-x: auto;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 16px;
+            padding-bottom: 0;
+            justify-content: center;
         }
-        .projects-nav::-webkit-scrollbar { display: none; }
         
         .nav-tab {
             background: transparent;
             border: none;
+            border-bottom: 2px solid transparent;
             color: var(--text-secondary);
-            padding: 10px 16px;
+            padding: 12px 24px;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
-            border-radius: 8px;
             transition: all 0.2s;
             font-family: inherit;
-            white-space: nowrap;
         }
         .nav-tab:hover { 
             color: var(--text-primary); 
-            background: var(--surface-color); 
         }
         .nav-tab.active {
             color: var(--text-primary);
-            background: var(--surface-hover);
-            font-weight: 600;
+            border-bottom: 2px solid var(--text-primary);
         }
 
         .project-content { display: none; animation: fadeIn 0.4s ease; }
         .project-content.active { display: block; }
 
         .section-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 32px;
-            color: var(--text-primary);
-            letter-spacing: -0.01em;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
         }
 
         /* Карточки версий */
         .release-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
+            border-radius: 8px;
             margin-bottom: 24px;
-            padding: 32px;
-            transition: border-color 0.2s;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
         }
-        .release-card:hover {
-            border-color: #3f3f46;
+        .release-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
         }
 
         /* Теги */
         .tag {
             display: inline-block;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
             margin-bottom: 24px;
         }
         .tag-release { background: var(--tag-release-bg); color: var(--tag-release-text); }
@@ -189,54 +210,60 @@
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            padding: 16px 0; 
+            padding: 12px 0; 
             border-bottom: 1px solid var(--border-color); 
         }
-        .version-item:first-child { padding-top: 0; }
-        .version-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .version-item:last-child { border-bottom: none; }
         
         .version-name {
             color: var(--text-primary);
             text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
         }
-        .version-name.no-file { cursor: default; }
         
-        .version-date { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; }
+        .version-date { 
+            color: var(--text-secondary); 
+            font-family: var(--font-mono);
+            font-size: 0.75rem; 
+        }
 
-        .changelog { margin-top: 0; }
         .changelog-title { 
-            font-size: 1rem; 
-            font-weight: 600; 
+            font-family: var(--font-mono);
+            font-size: 0.8rem; 
+            font-weight: 700; 
             color: var(--text-primary); 
             margin-bottom: 16px; 
+            text-transform: uppercase;
         }
         .changelog ul { 
             margin: 0; 
-            padding-left: 20px; 
+            padding-left: 16px; 
             color: var(--text-secondary); 
-            font-size: 0.95rem; 
+            font-size: 0.9rem; 
+            font-family: var(--font-mono);
+            line-height: 1.8;
         }
         .changelog li { margin-bottom: 8px; }
 
-        /* Разделение на колонки для больших экранов */
+        /* Разделение на колонки */
         @media (min-width: 768px) {
             .release-content { flex-direction: row; }
-            .release-left { flex: 1; padding-right: 32px; border-right: 1px solid var(--border-color); }
-            .release-right { flex: 1; padding-left: 32px; }
+            .release-left { flex: 1; padding-right: 40px; border-right: 1px solid var(--border-color); }
+            .release-right { flex: 2; padding-left: 40px; }
         }
 
         footer {
             text-align: center;
-            margin-top: 100px;
+            margin-top: 120px;
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
             border-top: 1px solid var(--border-color);
             padding-top: 32px;
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
@@ -269,8 +296,7 @@
 
     <!-- BALL RICOCHET -->
     <div id="blr" class="project-content active">
-        <div class="section-title">Ball Ricochet (BLR)</div>
-
+        
         <!-- РЕЛИЗ -->
         <div class="release-card">
             <span class="tag tag-release">Release</span>
@@ -284,7 +310,7 @@
                 </div>
                 <div class="release-right">
                     <div class="changelog">
-                        <div class="changelog-title" data-ru="Обновления:" data-en="Changelog:">Changelog:</div>
+                        <div class="changelog-title" data-ru="CHANGELOG:" data-en="CHANGELOG:">CHANGELOG:</div>
                         <ul>
                             <li data-ru="Здесь будет список изменений для релиза." data-en="Release notes will be here.">Release notes will be here.</li>
                         </ul>
@@ -306,7 +332,7 @@
                 </div>
                 <div class="release-right">
                     <div class="changelog">
-                        <div class="changelog-title" data-ru="Обновления:" data-en="Changelog:">Changelog:</div>
+                        <div class="changelog-title" data-ru="CHANGELOG:" data-en="CHANGELOG:">CHANGELOG:</div>
                         <ul>
                             <li data-ru="Здесь будет список изменений для беты." data-en="Beta notes will be here.">Beta notes will be here.</li>
                         </ul>
@@ -315,7 +341,7 @@
             </div>
         </div>
 
-               <!-- АЛЬФА -->
+        <!-- АЛЬФА -->
         <div class="release-card">
             <span class="tag tag-alpha">Alpha</span>
             <div class="release-content">
@@ -339,8 +365,8 @@
                 </div>
                 <div class="release-right">
                     <!-- Список изменений для 0.0.5 -->
-                    <div class="changelog" style="margin-bottom: 32px;">
-                        <div class="changelog-title" data-ru="Обновления (v0.0.5):" data-en="Changelog (v0.0.5):">Changelog (v0.0.5):</div>
+                    <div class="changelog" style="margin-bottom: 48px;">
+                        <div class="changelog-title" data-ru="CHANGELOG (v0.0.5):" data-en="CHANGELOG (v0.0.5):">CHANGELOG (v0.0.5):</div>
                         <ul>
                             <li data-ru="- Анимация бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы {id}_anim.gif. Если GIF нет, ничего не ломается." data-en="- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.">- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.</li>
                             <li data-ru="- Оверлей анимации в меню больше не накладывает бойцов друг на друга." data-en="- The animation overlay in the menu no longer overlaps fighters.">- The animation overlay in the menu no longer overlaps fighters.</li>
@@ -378,7 +404,7 @@
 
                     <!-- Список изменений для 0.0.1 -->
                     <div class="changelog">
-                        <div class="changelog-title" data-ru="Обновления (v0.0.1):" data-en="Changelog (v0.0.1):">Changelog (v0.0.1):</div>
+                        <div class="changelog-title" data-ru="CHANGELOG (v0.0.1):" data-en="CHANGELOG (v0.0.1):">CHANGELOG (v0.0.1):</div>
                         <ul>
                             <li data-ru="- Есть меню и функциональный интерфейс." data-en="- There is a menu and a functional UI.">- There is a menu and a functional UI.</li>
                             <li data-ru="- Есть подключение к онлайн-серверу!" data-en="- There is a connection to an online server!">- There is a connection to an online server!</li>
@@ -387,20 +413,19 @@
                 </div>
             </div>
         </div>
+    </div>
 
     <!-- PROJECT 2 -->
     <div id="project2" class="project-content">
-        <div class="section-title" data-ru="Проект 2" data-en="Project 2">Project 2</div>
         <div class="release-card">
-            <p style="text-align: center; color: var(--text-secondary);" data-ru="Информация о проекте появится позже." data-en="Project information will appear later.">Project information will appear later.</p>
+            <p style="text-align: center; color: var(--text-secondary); font-family: var(--font-mono);" data-ru="Информация о проекте появится позже." data-en="Project information will appear later.">Project information will appear later.</p>
         </div>
     </div>
 
     <!-- PROJECT 3 -->
     <div id="project3" class="project-content">
-        <div class="section-title" data-ru="Проект 3" data-en="Project 3">Project 3</div>
         <div class="release-card">
-            <p style="text-align: center; color: var(--text-secondary);" data-ru="Информация о проекте появится позже." data-en="Project information will appear later.">Project information will appear later.</p>
+            <p style="text-align: center; color: var(--text-secondary); font-family: var(--font-mono);" data-ru="Информация о проекте появится позже." data-en="Project information will appear later.">Project information will appear later.</p>
         </div>
     </div>
 
