@@ -1,480 +1,352 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FoplikFomk — Portfolio</title>
+    <title>FoplikFomk — Разработчик и создатель контента</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
         :root {
-            --bg-color: #000000;
-            --surface-color: #0a0a0a;
-            --surface-hover: #121212;
-            --text-primary: #ffffff;
-            --text-secondary: #888888;
-            --border-color: #222222;
-            --accent: #5555ff;
-            --accent-glow: rgba(85, 85, 255, 0.2);
-            
-            --tag-release-bg: rgba(34, 197, 94, 0.1);
-            --tag-release-text: #4ade80;
-            --tag-beta-bg: rgba(234, 179, 8, 0.1);
-            --tag-beta-text: #facc15;
-            --tag-alpha-bg: rgba(168, 85, 247, 0.1);
-            --tag-alpha-text: #c084fc;
-            
-            --font-mono: 'JetBrains Mono', monospace;
+            --bg-color: #0a0a0a;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border-color: #27272a;
+            --accent: #ffffff;
+            --card-bg: #111111;
+            --font-main: 'Inter', sans-serif;
         }
 
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Фоновая сетка как в Dovetail */
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             background-image: 
-                linear-gradient(var(--border-color) 1px, transparent 1px),
-                linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
-            background-size: 40px 40px; /* Сетка на фоне */
-            background-position: center top;
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Фиолетово-синий градиентный отсвет */
+        .glow {
+            position: fixed;
+            top: -20vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80vw;
+            height: 60vh;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(80px);
         }
 
         .container {
-            max-width: 960px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 80px 24px;
-            position: relative;
-            background: radial-gradient(circle at top, transparent 0%, var(--bg-color) 70%); /* Затемнение краев сетки */
+            padding: 0 24px;
         }
 
-        /* Переключатель языка */
-        .lang-switch {
-            position: fixed;
-            top: 24px;
-            right: 24px;
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            transition: all 0.2s;
-            z-index: 100;
-        }
-        .lang-switch:hover { 
-            color: var(--text-primary);
-            border-color: var(--text-secondary);
-        }
-
-        /* Шапка */
-        .hero {
-            margin-bottom: 80px;
-            text-align: center;
-            padding: 60px 0;
-        }
-        h1 { 
-            font-size: 4rem; 
-            font-weight: 600;
-            letter-spacing: -0.04em;
-            margin: 0 0 24px 0; 
-            line-height: 1.1;
-        }
-
-        .about-block {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin: 0 auto 40px auto;
-            max-width: 600px;
-        }
-
-        /* Соцсети */
-        .social-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 60px;
-        }
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 8px 16px;
-            background: var(--surface-color);
-            color: var(--text-primary);
-            text-decoration: none;
-            border-radius: 4px;
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            border: 1px solid var(--border-color);
-            transition: all 0.2s;
-        }
-        .social-btn:hover { 
-            border-color: var(--text-primary);
-            background: var(--surface-hover);
-        }
-
-        /* Вкладки проектов */
-        .projects-nav {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 40px;
+        /* Хедер */
+        header {
+            padding: 24px 0;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0;
-            justify-content: center;
-        }
-        
-        .nav-tab {
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid transparent;
-            color: var(--text-secondary);
-            padding: 12px 24px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-        .nav-tab:hover { 
-            color: var(--text-primary); 
-        }
-        .nav-tab.active {
-            color: var(--text-primary);
-            border-bottom: 2px solid var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .project-content { display: none; animation: fadeIn 0.4s ease; }
-        .project-content.active { display: block; }
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            background: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .social-btn:hover {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background: var(--text-main);
+            color: var(--bg-color);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--text-muted);
+        }
+
+        /* Секция проектов */
+        .projects-section {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
 
         .section-title {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 24px;
-            color: var(--text-secondary);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .section-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: var(--border-color);
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -1px;
         }
 
-        /* Карточки версий */
-        .release-card {
-            background: var(--surface-color);
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 24px;
-            padding: 40px;
-            position: relative;
-            overflow: hidden;
-        }
-        .release-card::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Теги */
+        .project-card:hover {
+            border-color: var(--text-muted);
+            transform: translateY(-4px);
+        }
+
+        .project-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
         .tag {
             display: inline-block;
-            padding: 4px 8px;
-            border-radius: 2px;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 24px;
-        }
-        .tag-release { background: var(--tag-release-bg); color: var(--tag-release-text); }
-        .tag-beta { background: var(--tag-beta-bg); color: var(--tag-beta-text); }
-        .tag-alpha { background: var(--tag-alpha-bg); color: var(--tag-alpha-text); }
-
-        .release-content { display: flex; flex-direction: column; gap: 32px; }
-        .version-list { list-style: none; padding: 0; margin: 0; }
-        .version-item { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 12px 0; 
-            border-bottom: 1px solid var(--border-color); 
-        }
-        .version-item:last-child { border-bottom: none; }
-        
-        .version-name {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-        }
-        
-        .version-date { 
-            color: var(--text-secondary); 
-            font-family: var(--font-mono);
-            font-size: 0.75rem; 
-        }
-
-        .changelog-title { 
-            font-family: var(--font-mono);
-            font-size: 0.8rem; 
-            font-weight: 700; 
-            color: var(--text-primary); 
-            margin-bottom: 16px; 
-            text-transform: uppercase;
-        }
-        .changelog ul { 
-            margin: 0; 
-            padding-left: 16px; 
-            color: var(--text-secondary); 
-            font-size: 0.9rem; 
-            font-family: var(--font-mono);
-            line-height: 1.8;
-        }
-        .changelog li { margin-bottom: 8px; }
-
-        /* Разделение на колонки */
-        @media (min-width: 768px) {
-            .release-content { flex-direction: row; }
-            .release-left { flex: 1; padding-right: 40px; border-right: 1px solid var(--border-color); }
-            .release-right { flex: 2; padding-left: 40px; }
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 120px;
-            color: var(--text-secondary);
-            font-family: var(--font-mono);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 4px 12px;
+            border-radius: 100px;
             font-size: 0.75rem;
-            border-top: 1px solid var(--border-color);
-            padding-top: 32px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            align-self: flex-start;
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tag.active {
+            color: #818cf8;
+            border-color: rgba(129, 140, 248, 0.3);
+            background: rgba(129, 140, 248, 0.1);
+        }
+
+        .changelog {
+            margin-top: 24px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #000;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .changelog-title {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Футер */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+            footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
     </style>
 </head>
 <body>
 
-<button class="lang-switch" id="langBtn" onclick="toggleLang()">RU</button>
+    <!-- Фоновые элементы -->
+    <div class="background-grid"></div>
+    <div class="glow"></div>
 
-<div class="container">
-    
-    <div class="hero">
-        <h1>FoplikFomk</h1>
-        <div class="about-block">
-            <p data-ru="Привет! Я разработчик и создатель контента. Я делаю игры, а также стримлю на YouTube и снимаю видео в TikTok. Добро пожаловать на мой официальный сайт!" 
-               data-en="Hi! I am a developer and content creator. I make games, stream on YouTube, and create videos for TikTok. Welcome to my official website!">
-               Hi! I am a developer and content creator. I make games, stream on YouTube, and create videos for TikTok. Welcome to my official website!
-            </p>
-        </div>
-        <div class="social-links">
-            <a href="https://t.me/foplikfomk" target="_blank" class="social-btn">Telegram</a>
-            <a href="https://www.youtube.com/@foplikfomk" target="_blank" class="social-btn">YouTube</a>
-            <a href="https://x.com/foplikfomk" target="_blank" class="social-btn">X (Twitter)</a>
-            <a href="https://www.tiktok.com/@foplikfomk" target="_blank" class="social-btn">TikTok</a>
-        </div>
-    </div>
+    <div class="container">
+        <!-- Хедер -->
+        <header>
+            <div class="logo">FoplikFomk</div>
+            <div class="socials">
+                <a href="https://t.me/foplikfomk" target="_blank" class="social-btn">Telegram</a>
+                <a href="https://youtube.com/@foplikfomk" target="_blank" class="social-btn">YouTube</a>
+                <a href="https://x.com/foplikfomk" target="_blank" class="social-btn">X (Twitter)</a>
+                <a href="https://tiktok.com/@foplikfomk" target="_blank" class="social-btn">TikTok</a>
+            </div>
+        </header>
 
-    <div class="projects-nav">
-        <button class="nav-tab active" onclick="openProject('blr', this)">Ball Ricochet</button>
-        <button class="nav-tab" onclick="openProject('project2', this)" data-ru="Проект 2" data-en="Project 2">Project 2</button>
-        <button class="nav-tab" onclick="openProject('project3', this)" data-ru="Проект 3" data-en="Project 3">Project 3</button>
-    </div>
+        <!-- Главный экран -->
+        <section class="hero">
+            <h1>Привет! Я разработчик<br>и создатель контента.</h1>
+            <p>Я делаю игры, а также стримлю на YouTube и снимаю видео в TikTok. Добро пожаловать на мой официальный сайт!</p>
+            <a href="#projects" class="cta-button">Смотреть проекты</a>
+        </section>
 
-    <!-- BALL RICOCHET -->
-    <div id="blr" class="project-content active">
-        
-        <!-- РЕЛИЗ -->
-        <div class="release-card">
-            <span class="tag tag-release">Release</span>
-            <div class="release-content">
-                <div class="release-left">
-                    <ul class="version-list">
-                        <li class="version-item">
-                            <span style="color: var(--text-secondary); font-style: italic;" data-ru="Пока нет релизов" data-en="No releases yet">No releases yet</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="release-right">
+        <!-- Секция проектов -->
+        <section class="projects-section" id="projects">
+            <div class="section-header">
+                <h2 class="section-title">Проекты</h2>
+            </div>
+
+            <div class="project-grid">
+                <!-- Проект 1 -->
+                <div class="project-card">
+                    <span class="tag active">Alpha</span>
+                    <h3>BLR (Ball Ricochet)</h3>
+                    <p>Мой текущий игровой проект. Динамичный экшен с уникальными бойцами и механиками.</p>
+                    
                     <div class="changelog">
-                        <div class="changelog-title" data-ru="CHANGELOG:" data-en="CHANGELOG:">CHANGELOG:</div>
-                        <ul>
-                            <li data-ru="Здесь будет список изменений для релиза." data-en="Release notes will be here.">Release notes will be here.</li>
-                        </ul>
+                        <span class="changelog-title">BLR Alpha v0.0.5 — Сегодня</span>
+                        • Анимация бойцов в меню (GIF-система на SkiaSharp).<br>
+                        • Добавлены кнопки «← НАЗАД» и выбор способности.<br>
+                        • Новый боец: Рейко (рикошет, оглушение, ульта).<br>
+                        • Изменения Брукса и Прузека.<br>
+                        • Карта увеличена вдвое (64×36), матч длится 10 минут.<br>
+                        • Скорость бойцов снижена на 15%.<br>
+                        • Исправлены баги с онлайном и интерфейсом.
+                    </div>
+                    <div class="changelog" style="margin-top: 12px; background: #0a0a0a;">
+                        <span class="changelog-title">BLR Alpha v0.0.1 — Ранее</span>
+                        • Есть меню и функциональный интерфейс.<br>
+                        • Есть подключение к онлайн-серверу!
+                    </div>
+                </div>
+
+                <!-- Проект 2 -->
+                <div class="project-card">
+                    <span class="tag">Release</span>
+                    <h3>Проект 2</h3>
+                    <p>Описание второго проекта находится в разработке. Скоро здесь появится информация о релизе.</p>
+                    <div class="changelog">
+                        <span class="changelog-title">CHANGELOG:</span>
+                        Пока нет релизов.
+                    </div>
+                </div>
+
+                <!-- Проект 3 -->
+                <div class="project-card">
+                    <span class="tag">Beta</span>
+                    <h3>Проект 3</h3>
+                    <p>Описание третьего проекта находится в разработке. Следите за обновлениями.</p>
+                    <div class="changelog">
+                        <span class="changelog-title">CHANGELOG:</span>
+                        Пока нет бета-версий.
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- БЕТА -->
-        <div class="release-card">
-            <span class="tag tag-beta">Beta</span>
-            <div class="release-content">
-                <div class="release-left">
-                    <ul class="version-list">
-                        <li class="version-item">
-                            <span style="color: var(--text-secondary); font-style: italic;" data-ru="Пока нет бета-версий" data-en="No beta versions yet">No beta versions yet</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="release-right">
-                    <div class="changelog">
-                        <div class="changelog-title" data-ru="CHANGELOG:" data-en="CHANGELOG:">CHANGELOG:</div>
-                        <ul>
-                            <li data-ru="Здесь будет список изменений для беты." data-en="Beta notes will be here.">Beta notes will be here.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- АЛЬФА -->
-        <div class="release-card">
-            <span class="tag tag-alpha">Alpha</span>
-            <div class="release-content">
-                <div class="release-left">
-                    <ul class="version-list">
-                        <!-- v0.0.5 -->
-                        <li class="version-item">
-                            <span class="version-name no-file">
-                                BLR Alpha v0.0.5
-                            </span>
-                            <span class="version-date" data-ru="Сегодня" data-en="Today">Today</span>
-                        </li>
-                        <!-- v0.0.1 -->
-                        <li class="version-item">
-                            <span class="version-name no-file">
-                                BLR Alpha v0.0.1
-                            </span>
-                            <span class="version-date" data-ru="Ранее" data-en="Earlier">Earlier</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="release-right">
-                    <!-- Список изменений для 0.0.5 -->
-                    <div class="changelog" style="margin-bottom: 48px;">
-                        <div class="changelog-title" data-ru="CHANGELOG (v0.0.5):" data-en="CHANGELOG (v0.0.5):">CHANGELOG (v0.0.5):</div>
-                        <ul>
-                            <li data-ru="- Анимация бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы {id}_anim.gif. Если GIF нет, ничего не ломается." data-en="- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.">- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.</li>
-                            <li data-ru="- Оверлей анимации в меню больше не накладывает бойцов друг на друга." data-en="- The animation overlay in the menu no longer overlaps fighters.">- The animation overlay in the menu no longer overlaps fighters.</li>
-                            <li data-ru="- Панели стали непрозрачными." data-en="- Panels became opaque.">- Panels became opaque.</li>
-                            <li data-ru="- В панели деталей добавлены кнопка «← НАЗАД» и выбор способности на E (ability1 или ability2) и пассивки. Выбор гаджета убран, на F у каждого бойца один гаджет." data-en="- Added a '← BACK' button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.">- Added a '← BACK' button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.</li>
-                            <li data-ru="- Иконки {id}_icon.png стоят на карточках бойцов." data-en="- Icons {id}_icon.png are on fighter cards.">- Icons {id}_icon.png are on fighter cards.</li>
-                            <li data-ru="- SelectedAbilityId сохраняется локально и в Firestore. Исправлено чтение профиля: боец, пассивка и гаджет больше не сбрасываются после перезапуска." data-en="- SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.">- SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.</li>
-                            <li data-ru="- Прузек: «Прошивка» заменена на самонаведение («Homing»)." data-en="- Pruzek: 'Firmware' replaced with homing ('Homing').">- Pruzek: 'Firmware' replaced with homing ('Homing').</li>
-                            <li data-ru="- Прузек: Убрана полная зарядка ульты за 3 попадания." data-en="- Pruzek: Removed full ultimate charge for 3 hits.">- Pruzek: Removed full ultimate charge for 3 hits.</li>
-                            <li data-ru="- Прузек: Починена пассивка лечения: в UpdateFighter не вызывался OnUpdate." data-en="- Pruzek: Fixed healing passive: OnUpdate was not called in UpdateFighter.">- Pruzek: Fixed healing passive: OnUpdate was not called in UpdateFighter.</li>
-                            <li data-ru="- Прузек: Баг онлайн: нажатие Q без заряда больше не включает невидимость у соперника." data-en="- Pruzek: Online bug: pressing Q without charge no longer activates invisibility for the opponent.">- Pruzek: Online bug: pressing Q without charge no longer activates invisibility for the opponent.</li>
-                            <li data-ru="- Брукс: Прыжок гладиатора теперь длится 0,8 сек, до 5 клеток, через стены, с уроном 800 при приземлении." data-en="- Brooks: Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.">- Brooks: Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.</li>
-                            <li data-ru="- Брукс: Боевая арена получила выезжающие стены, толкание к центру, отбрасывание снаружи и урон 500." data-en="- Brooks: Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.">- Brooks: Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.</li>
-                            <li data-ru="- Брукс: Пассивка «Огонёк» работает по стенам арены." data-en="- Brooks: 'Fire!' passive works on arena walls.">- Brooks: 'Fire!' passive works on arena walls.</li>
-                            <li data-ru="- Брукс: Бот ослаблен: реже решает, делает паузы между сериями." data-en="- Brooks: Bot is weakened: decides less often, takes pauses between series.">- Brooks: Bot is weakened: decides less often, takes pauses between series.</li>
-                            <li data-ru="- Рейко (новый боец): ReikoDef и ReikoBot." data-en="- Reiko (new fighter): ReikoDef and ReikoBot.">- Reiko (new fighter): ReikoDef and ReikoBot.</li>
-                            <li data-ru="- Рейко: Рикошет без лимита, каждый третий выстрел оглушает." data-en="- Reiko: Ricochet without limit, every third shot stuns.">- Reiko: Ricochet without limit, every third shot stuns.</li>
-                            <li data-ru="- Рейко: Метка: ульта до смерти цели, «Быстрая метка» на 5 сек." data-en="- Reiko: Mark: ultimate until target death, 'Quick Mark' for 5 sec.">- Reiko: Mark: ultimate until target death, 'Quick Mark' for 5 sec.</li>
-                            <li data-ru="- Рейко: «Не убежишь» с самонаведением после рикошета." data-en="- Reiko: 'You can't run' with homing after ricochet.">- Reiko: 'You can't run' with homing after ricochet.</li>
-                            <li data-ru="- Рейко: Конденсатор: F, затем ПКМ, отпустил и выстрел." data-en="- Reiko: Capacitor: F, then RMB, release and shoot.">- Reiko: Capacitor: F, then RMB, release and shoot.</li>
-                            <li data-ru="- Рейко: Пассивки «Высокое напряжение» и «Цепной заряд»." data-en="- Reiko: Passives 'High Voltage' and 'Chain Charge'.">- Reiko: Passives 'High Voltage' and 'Chain Charge'.</li>
-                            <li data-ru="- Рейко: Карточка и детали в панели выбора, бот в BotPool, ПКМ передаётся в онлайн-пакете." data-en="- Reiko: Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.">- Reiko: Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.</li>
-                            <li data-ru="- Скорость всех бойцов снижена на 15%." data-en="- Speed of all fighters reduced by 15%.">- Speed of all fighters reduced by 15%.</li>
-                            <li data-ru="- Карта увеличена вдвое (64×36 клеток), стены склеены в большие прямоугольники." data-en="- Map doubled (64x36 cells), walls merged into large rectangles.">- Map doubled (64x36 cells), walls merged into large rectangles.</li>
-                            <li data-ru="- Камера следует за игроком и приближена, прицел считается через камеру." data-en="- Camera follows the player and is zoomed in, crosshair is calculated through the camera.">- Camera follows the player and is zoomed in, crosshair is calculated through the camera.</li>
-                            <li data-ru="- Матч длится 10 минут. Побеждает тот, у кого больше киллов, при равенстве ничья." data-en="- Match lasts 10 minutes. The one with more kills wins, draw in case of equality.">- Match lasts 10 minutes. The one with more kills wins, draw in case of equality.</li>
-                            <li data-ru="- Возрождение через 3 сек." data-en="- Respawn after 3 sec.">- Respawn after 3 sec.</li>
-                            <li data-ru="- После 3 сек без урона HP восстанавливается на 5% в секунду." data-en="- After 3 sec without damage, HP regenerates at 5% per second.">- After 3 sec without damage, HP regenerates at 5% per second.</li>
-                            <li data-ru="- Вверху экрана показаны киллы и таймер, при смерти отсчёт возрождения." data-en="- Kills and timer are shown at the top of the screen, respawn countdown on death.">- Kills and timer are shown at the top of the screen, respawn countdown on death.</li>
-                            <li data-ru="- Сервер (Program.cs) обновлён: киллы, респавн, таймер матча, DRAW, KILLS. NetworkManager получил события Draw и KillsChanged." data-en="- Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.">- Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.</li>
-                            <li data-ru="- Убран пакет SkiaSharp.Views.Uno, который ломал генерацию XAML." data-en="- Removed SkiaSharp.Views.Uno package which was breaking XAML generation.">- Removed SkiaSharp.Views.Uno package which was breaking XAML generation.</li>
-                            <li data-ru="- Исправлены ошибки в DrawWalls и скобки в BattlePanel." data-en="- Fixed bugs in DrawWalls and brackets in BattlePanel.">- Fixed bugs in DrawWalls and brackets in BattlePanel.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Список изменений для 0.0.1 -->
-                    <div class="changelog">
-                        <div class="changelog-title" data-ru="CHANGELOG (v0.0.1):" data-en="CHANGELOG (v0.0.1):">CHANGELOG (v0.0.1):</div>
-                        <ul>
-                            <li data-ru="- Есть меню и функциональный интерфейс." data-en="- There is a menu and a functional UI.">- There is a menu and a functional UI.</li>
-                            <li data-ru="- Есть подключение к онлайн-серверу!" data-en="- There is a connection to an online server!">- There is a connection to an online server!</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- Футер -->
+        <footer>
+            <div>© 2026 FoplikFomk. Сделано на GitHub Pages.</div>
+            <div>Все соцсети: @foplikfomk</div>
+        </footer>
     </div>
-
-    <!-- PROJECT 2 -->
-    <div id="project2" class="project-content">
-        <div class="release-card">
-            <p style="text-align: center; color: var(--text-secondary); font-family: var(--font-mono);" data-ru="Информация о проекте появится позже." data-en="Project information will appear later.">Project information will appear later.</p>
-        </div>
-    </div>
-
-    <!-- PROJECT 3 -->
-    <div id="project3" class="project-content">
-        <div class="release-card">
-            <p style="text-align: center; color: var(--text-secondary); font-family: var(--font-mono);" data-ru="Информация о проекте появится позже." data-en="Project information will appear later.">Project information will appear later.</p>
-        </div>
-    </div>
-
-    <footer>
-        <span data-ru="&copy; 2026 FoplikFomk. Сделано на GitHub Pages." data-en="&copy; 2026 FoplikFomk. Built with GitHub Pages.">&copy; 2026 FoplikFomk. Built with GitHub Pages.</span>
-    </footer>
-
-</div>
-
-<script>
-    // --- ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ---
-    let currentLang = 'en';
-
-    function toggleLang() {
-        currentLang = currentLang === 'en' ? 'ru' : 'en';
-        document.getElementById('langBtn').innerText = currentLang === 'en' ? 'RU' : 'EN';
-        document.documentElement.lang = currentLang;
-        const elements = document.querySelectorAll('[data-ru][data-en]');
-        elements.forEach(el => {
-            el.innerHTML = el.getAttribute(`data-${currentLang}`);
-        });
-    }
-
-    // --- ВКЛАДКИ ---
-    function openProject(projectId, btnElement) {
-        document.querySelectorAll('.project-content').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-        document.getElementById(projectId).classList.add('active');
-        btnElement.classList.add('active');
-    }
-
-    // --- СЕКРЕТНЫЙ КОД ---
-    const secretCode = "BLRarchiveFilesFF";
-    let userInput = "";
-
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Enter' || event.key === 'Escape') {
-            userInput = "";
-            return;
-        }
-        userInput += event.key;
-        if (userInput.length > secretCode.length) {
-            userInput = userInput.substring(userInput.length - secretCode.length);
-        }
-        if (userInput === secretCode) {
-            window.location.href = "https://foplikfomksc.github.io/blr-secret-archive/";
-        }
-    });
-</script>
 
 </body>
 </html>
