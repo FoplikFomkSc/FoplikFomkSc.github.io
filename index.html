@@ -315,13 +315,12 @@
             </div>
         </div>
 
-                <!-- АЛЬФА -->
+               <!-- АЛЬФА -->
         <div class="release-card">
             <span class="tag tag-alpha">Alpha</span>
             <div class="release-content">
                 <div class="release-left">
                     <ul class="version-list">
-                        
                         <!-- v0.0.5 -->
                         <li class="version-item">
                             <span class="version-name no-file">
@@ -329,7 +328,6 @@
                             </span>
                             <span class="version-date" data-ru="Сегодня" data-en="Today">Today</span>
                         </li>
-                        
                         <!-- v0.0.1 -->
                         <li class="version-item">
                             <span class="version-name no-file">
@@ -337,11 +335,11 @@
                             </span>
                             <span class="version-date" data-ru="Ранее" data-en="Earlier">Earlier</span>
                         </li>
-
                     </ul>
                 </div>
                 <div class="release-right">
-                    <div class="changelog">
+                    <!-- Список изменений для 0.0.5 -->
+                    <div class="changelog" style="margin-bottom: 32px;">
                         <div class="changelog-title" data-ru="Обновления (v0.0.5):" data-en="Changelog (v0.0.5):">Changelog (v0.0.5):</div>
                         <ul>
                             <li data-ru="- Анимация бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы {id}_anim.gif. Если GIF нет, ничего не ломается." data-en="- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.">- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.</li>
@@ -375,6 +373,15 @@
                             <li data-ru="- Сервер (Program.cs) обновлён: киллы, респавн, таймер матча, DRAW, KILLS. NetworkManager получил события Draw и KillsChanged." data-en="- Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.">- Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.</li>
                             <li data-ru="- Убран пакет SkiaSharp.Views.Uno, который ломал генерацию XAML." data-en="- Removed SkiaSharp.Views.Uno package which was breaking XAML generation.">- Removed SkiaSharp.Views.Uno package which was breaking XAML generation.</li>
                             <li data-ru="- Исправлены ошибки в DrawWalls и скобки в BattlePanel." data-en="- Fixed bugs in DrawWalls and brackets in BattlePanel.">- Fixed bugs in DrawWalls and brackets in BattlePanel.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Список изменений для 0.0.1 -->
+                    <div class="changelog">
+                        <div class="changelog-title" data-ru="Обновления (v0.0.1):" data-en="Changelog (v0.0.1):">Changelog (v0.0.1):</div>
+                        <ul>
+                            <li data-ru="- Есть меню и функциональный интерфейс." data-en="- There is a menu and a functional UI.">- There is a menu and a functional UI.</li>
+                            <li data-ru="- Есть подключение к онлайн-серверу!" data-en="- There is a connection to an online server!">- There is a connection to an online server!</li>
                         </ul>
                     </div>
                 </div>
