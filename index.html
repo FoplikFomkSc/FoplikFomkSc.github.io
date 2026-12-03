@@ -5,23 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoplikFomk — Portfolio</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
         :root {
-            --bg-color: #0a0a0a;
-            --surface-color: #121212;
-            --surface-hover: #1a1a1a;
-            --text-primary: #ededed;
+            --bg-color: #09090b; /* Более глубокий черный */
+            --surface-color: #18181b; /* Цвет карточек */
+            --surface-hover: #27272a;
+            --text-primary: #f4f4f5;
             --text-secondary: #a1a1aa;
             --border-color: #27272a;
             --accent: #ffffff;
             
-            /* Спокойные цвета для тегов */
-            --tag-release-bg: rgba(34, 197, 94, 0.1);
+            --tag-release-bg: rgba(34, 197, 94, 0.15);
             --tag-release-text: #4ade80;
-            --tag-beta-bg: rgba(234, 179, 8, 0.1);
+            --tag-beta-bg: rgba(234, 179, 8, 0.15);
             --tag-beta-text: #facc15;
-            --tag-alpha-bg: rgba(168, 85, 247, 0.1);
+            --tag-alpha-bg: rgba(168, 85, 247, 0.15);
             --tag-alpha-text: #c084fc;
         }
 
@@ -38,9 +37,9 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 840px;
             margin: 0 auto;
-            padding: 60px 24px;
+            padding: 80px 24px;
         }
 
         /* Переключатель языка */
@@ -51,54 +50,55 @@
             background: var(--surface-color);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
-            padding: 6px 14px;
-            border-radius: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 0.85rem;
-            font-weight: 500;
+            font-weight: 600;
             transition: all 0.2s;
             font-family: inherit;
         }
         .lang-switch:hover { 
             background: var(--surface-hover); 
             color: var(--text-primary); 
+            border-color: #3f3f46;
         }
 
         /* Шапка */
         .hero {
-            margin-bottom: 48px;
+            margin-bottom: 56px;
         }
         h1 { 
-            font-size: 2.5rem; 
-            font-weight: 600;
-            letter-spacing: -0.02em;
+            font-size: 3rem; 
+            font-weight: 700;
+            letter-spacing: -0.03em;
             margin: 0 0 16px 0; 
             color: var(--text-primary);
         }
 
         .about-block {
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             color: var(--text-secondary);
-            margin-bottom: 32px;
-            max-width: 600px;
+            margin-bottom: 36px;
+            max-width: 650px;
+            line-height: 1.7;
         }
-        .about-block p { margin: 0; }
 
         /* Соцсети */
         .social-links {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 64px;
+            margin-bottom: 72px;
         }
         .social-btn {
             display: inline-flex;
             align-items: center;
-            padding: 8px 16px;
+            padding: 10px 20px;
             background: var(--surface-color);
             color: var(--text-primary);
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 0.9rem;
             font-weight: 500;
             border: 1px solid var(--border-color);
@@ -107,13 +107,14 @@
         .social-btn:hover { 
             background: var(--surface-hover); 
             border-color: #3f3f46;
+            transform: translateY(-1px);
         }
 
         /* Вкладки проектов */
         .projects-nav {
             display: flex;
             gap: 8px;
-            margin-bottom: 32px;
+            margin-bottom: 40px;
             overflow-x: auto;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 16px;
@@ -124,11 +125,11 @@
             background: transparent;
             border: none;
             color: var(--text-secondary);
-            padding: 8px 12px;
+            padding: 10px 16px;
             cursor: pointer;
             font-size: 0.95rem;
             font-weight: 500;
-            border-radius: 6px;
+            border-radius: 8px;
             transition: all 0.2s;
             font-family: inherit;
             white-space: nowrap;
@@ -140,15 +141,16 @@
         .nav-tab.active {
             color: var(--text-primary);
             background: var(--surface-hover);
+            font-weight: 600;
         }
 
-        .project-content { display: none; animation: fadeIn 0.3s ease; }
+        .project-content { display: none; animation: fadeIn 0.4s ease; }
         .project-content.active { display: block; }
 
         .section-title {
-            font-size: 1.25rem;
+            font-size: 1.5rem;
             font-weight: 600;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
             color: var(--text-primary);
             letter-spacing: -0.01em;
         }
@@ -157,18 +159,22 @@
         .release-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-bottom: 16px;
-            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            padding: 32px;
+            transition: border-color 0.2s;
+        }
+        .release-card:hover {
+            border-color: #3f3f46;
         }
 
         /* Теги */
         .tag {
             display: inline-block;
-            padding: 4px 10px;
-            border-radius: 4px;
+            padding: 6px 12px;
+            border-radius: 6px;
             font-size: 0.75rem;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 24px;
@@ -177,13 +183,13 @@
         .tag-beta { background: var(--tag-beta-bg); color: var(--tag-beta-text); }
         .tag-alpha { background: var(--tag-alpha-bg); color: var(--tag-alpha-text); }
 
-        .release-content { display: flex; flex-direction: column; gap: 24px; }
+        .release-content { display: flex; flex-direction: column; gap: 32px; }
         .version-list { list-style: none; padding: 0; margin: 0; }
         .version-item { 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            padding: 12px 0; 
+            padding: 16px 0; 
             border-bottom: 1px solid var(--border-color); 
         }
         .version-item:first-child { padding-top: 0; }
@@ -192,42 +198,45 @@
         .version-name {
             color: var(--text-primary);
             text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
+            font-weight: 600;
+            font-size: 1rem;
         }
         .version-name.no-file { cursor: default; }
         
-        .version-date { color: var(--text-secondary); font-size: 0.85rem; }
+        .version-date { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; }
 
         .changelog { margin-top: 0; }
         .changelog-title { 
-            font-size: 0.9rem; 
+            font-size: 1rem; 
             font-weight: 600; 
             color: var(--text-primary); 
-            margin-bottom: 12px; 
+            margin-bottom: 16px; 
         }
         .changelog ul { 
             margin: 0; 
-            padding-left: 18px; 
+            padding-left: 20px; 
             color: var(--text-secondary); 
-            font-size: 0.9rem; 
+            font-size: 0.95rem; 
         }
-        .changelog li { margin-bottom: 6px; }
+        .changelog li { margin-bottom: 8px; }
 
+        /* Разделение на колонки для больших экранов */
         @media (min-width: 768px) {
             .release-content { flex-direction: row; }
-            .release-left { flex: 1; padding-right: 24px; border-right: 1px solid var(--border-color); }
-            .release-right { flex: 1; padding-left: 24px; }
+            .release-left { flex: 1; padding-right: 32px; border-right: 1px solid var(--border-color); }
+            .release-right { flex: 1; padding-left: 32px; }
         }
 
         footer {
             text-align: center;
-            margin-top: 80px;
+            margin-top: 100px;
             color: var(--text-secondary);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 32px;
         }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
@@ -312,9 +321,10 @@
             <div class="release-content">
                 <div class="release-left">
                     <ul class="version-list">
+                        <!-- v0.0.5 -->
                         <li class="version-item">
                             <span class="version-name no-file">
-                                BLR Alpha v0.0.1
+                                BLR Alpha v0.0.5
                             </span>
                             <span class="version-date" data-ru="Сегодня" data-en="Today">Today</span>
                         </li>
@@ -322,10 +332,39 @@
                 </div>
                 <div class="release-right">
                     <div class="changelog">
-                        <div class="changelog-title" data-ru="Обновления (v0.0.1):" data-en="Changelog (v0.0.1):">Changelog (v0.0.1):</div>
+                        <div class="changelog-title" data-ru="Обновления (v0.0.5):" data-en="Changelog (v0.0.5):">Changelog (v0.0.5):</div>
                         <ul>
-                            <li data-ru="Есть меню и функциональный интерфейс." data-en="There is a menu and a functional UI.">There is a menu and a functional UI.</li>
-                            <li data-ru="Есть подключение к онлайн-серверу!" data-en="There is a connection to an online server!">There is a connection to an online server!</li>
+                            <li data-ru="- Анимация бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы {id}_anim.gif. Если GIF нет, ничего не ломается." data-en="- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.">- Fighter animation is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files {id}_anim.gif. If there is no GIF, nothing breaks.</li>
+                            <li data-ru="- Оверлей анимации в меню больше не накладывает бойцов друг на друга." data-en="- The animation overlay in the menu no longer overlaps fighters.">- The animation overlay in the menu no longer overlaps fighters.</li>
+                            <li data-ru="- Панели стали непрозрачными." data-en="- Panels became opaque.">- Panels became opaque.</li>
+                            <li data-ru="- В панели деталей добавлены кнопка «← НАЗАД» и выбор способности на E (ability1 или ability2) и пассивки. Выбор гаджета убран, на F у каждого бойца один гаджет." data-en="- Added a '← BACK' button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.">- Added a '← BACK' button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.</li>
+                            <li data-ru="- Иконки {id}_icon.png стоят на карточках бойцов." data-en="- Icons {id}_icon.png are on fighter cards.">- Icons {id}_icon.png are on fighter cards.</li>
+                            <li data-ru="- SelectedAbilityId сохраняется локально и в Firestore. Исправлено чтение профиля: боец, пассивка и гаджет больше не сбрасываются после перезапуска." data-en="- SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.">- SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.</li>
+                            <li data-ru="- Прузек: «Прошивка» заменена на самонаведение («Homing»)." data-en="- Pruzek: 'Firmware' replaced with homing ('Homing').">- Pruzek: 'Firmware' replaced with homing ('Homing').</li>
+                            <li data-ru="- Прузек: Убрана полная зарядка ульты за 3 попадания." data-en="- Pruzek: Removed full ultimate charge for 3 hits.">- Pruzek: Removed full ultimate charge for 3 hits.</li>
+                            <li data-ru="- Прузек: Починена пассивка лечения: в UpdateFighter не вызывался OnUpdate." data-en="- Pruzek: Fixed healing passive: OnUpdate was not called in UpdateFighter.">- Pruzek: Fixed healing passive: OnUpdate was not called in UpdateFighter.</li>
+                            <li data-ru="- Прузек: Баг онлайн: нажатие Q без заряда больше не включает невидимость у соперника." data-en="- Pruzek: Online bug: pressing Q without charge no longer activates invisibility for the opponent.">- Pruzek: Online bug: pressing Q without charge no longer activates invisibility for the opponent.</li>
+                            <li data-ru="- Брукс: Прыжок гладиатора теперь длится 0,8 сек, до 5 клеток, через стены, с уроном 800 при приземлении." data-en="- Brooks: Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.">- Brooks: Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.</li>
+                            <li data-ru="- Брукс: Боевая арена получила выезжающие стены, толкание к центру, отбрасывание снаружи и урон 500." data-en="- Brooks: Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.">- Brooks: Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.</li>
+                            <li data-ru="- Брукс: Пассивка «Огонёк» работает по стенам арены." data-en="- Brooks: 'Fire!' passive works on arena walls.">- Brooks: 'Fire!' passive works on arena walls.</li>
+                            <li data-ru="- Брукс: Бот ослаблен: реже решает, делает паузы между сериями." data-en="- Brooks: Bot is weakened: decides less often, takes pauses between series.">- Brooks: Bot is weakened: decides less often, takes pauses between series.</li>
+                            <li data-ru="- Рейко (новый боец): ReikoDef и ReikoBot." data-en="- Reiko (new fighter): ReikoDef and ReikoBot.">- Reiko (new fighter): ReikoDef and ReikoBot.</li>
+                            <li data-ru="- Рейко: Рикошет без лимита, каждый третий выстрел оглушает." data-en="- Reiko: Ricochet without limit, every third shot stuns.">- Reiko: Ricochet without limit, every third shot stuns.</li>
+                            <li data-ru="- Рейко: Метка: ульта до смерти цели, «Быстрая метка» на 5 сек." data-en="- Reiko: Mark: ultimate until target death, 'Quick Mark' for 5 sec.">- Reiko: Mark: ultimate until target death, 'Quick Mark' for 5 sec.</li>
+                            <li data-ru="- Рейко: «Не убежишь» с самонаведением после рикошета." data-en="- Reiko: 'You can't run' with homing after ricochet.">- Reiko: 'You can't run' with homing after ricochet.</li>
+                            <li data-ru="- Рейко: Конденсатор: F, затем ПКМ, отпустил и выстрел." data-en="- Reiko: Capacitor: F, then RMB, release and shoot.">- Reiko: Capacitor: F, then RMB, release and shoot.</li>
+                            <li data-ru="- Рейко: Пассивки «Высокое напряжение» и «Цепной заряд»." data-en="- Reiko: Passives 'High Voltage' and 'Chain Charge'.">- Reiko: Passives 'High Voltage' and 'Chain Charge'.</li>
+                            <li data-ru="- Рейко: Карточка и детали в панели выбора, бот в BotPool, ПКМ передаётся в онлайн-пакете." data-en="- Reiko: Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.">- Reiko: Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.</li>
+                            <li data-ru="- Скорость всех бойцов снижена на 15%." data-en="- Speed of all fighters reduced by 15%.">- Speed of all fighters reduced by 15%.</li>
+                            <li data-ru="- Карта увеличена вдвое (64×36 клеток), стены склеены в большие прямоугольники." data-en="- Map doubled (64x36 cells), walls merged into large rectangles.">- Map doubled (64x36 cells), walls merged into large rectangles.</li>
+                            <li data-ru="- Камера следует за игроком и приближена, прицел считается через камеру." data-en="- Camera follows the player and is zoomed in, crosshair is calculated through the camera.">- Camera follows the player and is zoomed in, crosshair is calculated through the camera.</li>
+                            <li data-ru="- Матч длится 10 минут. Побеждает тот, у кого больше киллов, при равенстве ничья." data-en="- Match lasts 10 minutes. The one with more kills wins, draw in case of equality.">- Match lasts 10 minutes. The one with more kills wins, draw in case of equality.</li>
+                            <li data-ru="- Возрождение через 3 сек." data-en="- Respawn after 3 sec.">- Respawn after 3 sec.</li>
+                            <li data-ru="- После 3 сек без урона HP восстанавливается на 5% в секунду." data-en="- After 3 sec without damage, HP regenerates at 5% per second.">- After 3 sec without damage, HP regenerates at 5% per second.</li>
+                            <li data-ru="- Вверху экрана показаны киллы и таймер, при смерти отсчёт возрождения." data-en="- Kills and timer are shown at the top of the screen, respawn countdown on death.">- Kills and timer are shown at the top of the screen, respawn countdown on death.</li>
+                            <li data-ru="- Сервер (Program.cs) обновлён: киллы, респавн, таймер матча, DRAW, KILLS. NetworkManager получил события Draw и KillsChanged." data-en="- Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.">- Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.</li>
+                            <li data-ru="- Убран пакет SkiaSharp.Views.Uno, который ломал генерацию XAML." data-en="- Removed SkiaSharp.Views.Uno package which was breaking XAML generation.">- Removed SkiaSharp.Views.Uno package which was breaking XAML generation.</li>
+                            <li data-ru="- Исправлены ошибки в DrawWalls и скобки в BattlePanel." data-en="- Fixed bugs in DrawWalls and brackets in BattlePanel.">- Fixed bugs in DrawWalls and brackets in BattlePanel.</li>
                         </ul>
                     </div>
                 </div>
@@ -377,23 +416,19 @@
         btnElement.classList.add('active');
     }
 
-    // --- СЕКРЕТНЫЙ КОД (Без визуального мусора на экране) ---
+    // --- СЕКРЕТНЫЙ КОД ---
     const secretCode = "BLRarchiveFilesFF";
     let userInput = "";
 
     document.addEventListener('keydown', function(event) {
-        // Если нажали Enter или Escape — сбрасываем
         if (event.key === 'Enter' || event.key === 'Escape') {
             userInput = "";
             return;
         }
-
         userInput += event.key;
-
         if (userInput.length > secretCode.length) {
             userInput = userInput.substring(userInput.length - secretCode.length);
         }
-
         if (userInput === secretCode) {
             window.location.href = "https://foplikfomksc.github.io/blr-secret-archive/";
         }
