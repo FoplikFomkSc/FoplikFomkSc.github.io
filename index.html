@@ -487,6 +487,140 @@
             .project-grid { grid-template-columns: 1fr; }
             footer { flex-direction: column; text-align: center; }
         }
+                /* Мета и баланс */
+        .meta-balance-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .meta-block {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .meta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .meta-header h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .meta-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 3px 10px;
+            border-radius: 100px;
+            background: rgba(129, 140, 248, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+        }
+
+        .meta-badge-muted {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border-color: var(--border-color);
+        }
+
+        .tier-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tier-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .tier-item:hover {
+            border-color: var(--text-muted);
+            transform: translateX(4px);
+        }
+
+        .tier-rank {
+            font-family: monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            min-width: 28px;
+        }
+
+        .tier-1 .tier-rank { color: #fbbf24; }   /* золото */
+        .tier-2 .tier-rank { color: #cbd5e1; }   /* серебро */
+        .tier-3 .tier-rank { color: #b45309; }   /* бронза */
+
+        .tier-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            min-width: 70px;
+        }
+
+        .tier-role {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .meta-note {
+            margin-top: 12px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .balance-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .balance-list li {
+            position: relative;
+            padding: 6px 0 6px 18px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .balance-list li:last-child { border-bottom: none; }
+
+        .balance-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .balance-list strong { color: var(--text-main); }
     </style>
 </head>
 <body>
@@ -548,47 +682,85 @@
             </div>
 
             <div class="project-grid">
-                <!-- Проект 1: BLR -->
-                <div class="project-card">
-                    <span class="tag active" data-i18n="tag_alpha">Alpha</span>
-                    <h3>BLR (Ball Ricochet)</h3>
-                    <p data-i18n="blr_desc">Мой текущий игровой проект. Динамичный экшен с уникальными бойцами и механиками.</p>
-                    
-                    <div class="changelog-group">
-                        <!-- v0.0.2 -->
-                        <div class="changelog-item open">
-                            <div class="changelog-header" onclick="toggleChangelog(this)">
-                                <div>
-                                    <span class="changelog-version">BLR Alpha v0.0.2</span>
-                                    <span class="changelog-date" data-i18n="date_today">Сегодня</span>
-                                </div>
-                                <span class="changelog-toggle">▾</span>
-                            </div>
-                            <div class="changelog-content">
-                                <div class="changelog-inner">
-                                    <ul data-i18n="changelog_002">
-                                        <!-- заполняется через JS -->
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- v0.0.1 -->
-                        <div class="changelog-item">
-                            <div class="changelog-header" onclick="toggleChangelog(this)">
-                                <div>
-                                    <span class="changelog-version">BLR Alpha v0.0.1</span>
-                                    <span class="changelog-date" data-i18n="date_earlier">Ранее</span>
-                                </div>
-                                <span class="changelog-toggle">▾</span>
-                            </div>
-                            <div class="changelog-content">
-                                <div class="changelog-inner">
-                                    <ul data-i18n="changelog_001"></ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+               <!-- Проект 1: BLR -->
+<div class="project-card">
+    <span class="tag active" data-i18n="tag_alpha">Alpha</span>
+    <h3>BLR (Ball Ricochet)</h3>
+    <p data-i18n="blr_desc">Мой текущий игровой проект. Динамичный экшен с уникальными бойцами и механиками.</p>
+
+    <div class="changelog-group">
+        <!-- v0.0.2 -->
+        <div class="changelog-item open">
+            <div class="changelog-header" onclick="toggleChangelog(this)">
+                <div>
+                    <span class="changelog-version">BLR Alpha v0.0.2</span>
+                    <span class="changelog-date" data-i18n="date_today">Сегодня</span>
                 </div>
+                <span class="changelog-toggle">▾</span>
+            </div>
+            <div class="changelog-content">
+                <div class="changelog-inner">
+                    <ul data-i18n="changelog_002"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- v0.0.1 -->
+        <div class="changelog-item">
+            <div class="changelog-header" onclick="toggleChangelog(this)">
+                <div>
+                    <span class="changelog-version">BLR Alpha v0.0.1</span>
+                    <span class="changelog-date" data-i18n="date_earlier">Ранее</span>
+                </div>
+                <span class="changelog-toggle">▾</span>
+            </div>
+            <div class="changelog-content">
+                <div class="changelog-inner">
+                    <ul data-i18n="changelog_001"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- НОВЫЙ БЛОК: МЕТА И БАЛАНС -->
+    <div class="meta-balance-section">
+        <!-- Мета -->
+        <div class="meta-block">
+            <div class="meta-header">
+                <h4 data-i18n="meta_title">Мета</h4>
+                <span class="meta-badge" data-i18n="meta_badge">Alpha</span>
+            </div>
+            <div class="tier-list">
+                <div class="tier-item tier-1">
+                    <span class="tier-rank">#1</span>
+                    <span class="tier-name">Reiko</span>
+                    <span class="tier-role" data-i18n="meta_tier1_role">Рикошет / Контроль</span>
+                </div>
+                <div class="tier-item tier-2">
+                    <span class="tier-rank">#2</span>
+                    <span class="tier-name">Brooks</span>
+                    <span class="tier-role" data-i18n="meta_tier2_role">Прыжок / Урон</span>
+                </div>
+                <div class="tier-item tier-3">
+                    <span class="tier-rank">#3</span>
+                    <span class="tier-name">Pruzek</span>
+                    <span class="tier-role" data-i18n="meta_tier3_role">Самонаведение / Лечение</span>
+                </div>
+            </div>
+            <p class="meta-note" data-i18n="meta_note">Мета обновляется по результатам матчей. Рейко доминирует за счёт рикошета и контроля, Брукс — за счёт мобильности и урона, Прузек стабилен в обороне и лечении.</p>
+        </div>
+        <!-- Изменения баланса -->
+        <div class="meta-block">
+            <div class="meta-header">
+                <h4 data-i18n="balance_title">Изменения баланса</h4>
+                <span class="meta-badge meta-badge-muted" data-i18n="balance_badge">v0.0.2</span>
+            </div>
+            <ul class="balance-list" data-i18n="balance_list">
+                <!-- заполняется через JS -->
+            </ul>
+        </div>
+    </div>
+</div>
 
                 <!-- Проект 2 -->
                 <div class="project-card">
@@ -637,156 +809,196 @@
 
     <script>
         // --- Переводы ---
-        const translations = {
-            ru: {
-                hero_title: 'Привет! Я разработчик<br>и создатель контента.',
-                hero_desc: 'Я делаю игры, а также стримлю на YouTube и снимаю видео в TikTok. Добро пожаловать на мой официальный сайт!',
-                hero_cta: 'Смотреть проекты',
-                projects_title: 'Проекты',
-                projects_subtitle: 'Мои игры и текущие разработки',
-                copy_github: 'Копировать GitHub',
-                tag_alpha: 'Alpha',
-                tag_beta: 'Beta',
-                tag_release: 'Release',
-                blr_desc: 'Мой текущий игровой проект. Динамичный экшен с уникальными бойцами и механиками.',
-                project2_title: 'Проект 2',
-                project2_desc: 'Описание второго проекта находится в разработке. Скоро здесь появится информация о релизе.',
-                project3_title: 'Проект 3',
-                project3_desc: 'Описание третьего проекта находится в разработке. Следите за обновлениями.',
-                date_today: 'Сегодня',
-                date_earlier: 'Ранее',
-                changelog_label: 'CHANGELOG:',
-                no_releases: 'Пока нет релизов',
-                no_beta: 'Пока нет бета-версий',
-                footer_copy: '© 2026 FoplikFomk. Сделано на GitHub Pages.',
-                changelog_002: [
-                    '<strong>Анимация</strong> бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы <code>{id}_anim.gif</code>. Если GIF нет, ничего не ломается.',
-                    'Оверлей анимации в меню больше не накладывает бойцов друг на друга.',
-                    'Панели стали непрозрачными.',
-                    'В панели деталей добавлены кнопка «← НАЗАД» и выбор способности на E (ability1 или ability2) и пассивки. Выбор гаджета убран, на F у каждого бойца один гаджет.',
-                    'Иконки <code>{id}_icon.png</code> стоят на карточках бойцов.',
-                    'SelectedAbilityId сохраняется локально и в Firestore. Исправлено чтение профиля: боец, пассивка и гаджет больше не сбрасываются после перезапуска.',
-                    '<strong>Прузек:</strong> «Прошивка» заменена на самонаведение («Homing»).',
-                    '<strong>Прузек:</strong> Убрана полная зарядка ульты за 3 попадания.',
-                    '<strong>Прузек:</strong> Починена пассивка лечения: в UpdateFighter не вызывался OnUpdate.',
-                    '<strong>Прузек:</strong> Баг онлайн: нажатие Q без заряда больше не включает невидимость у соперника.',
-                    '<strong>Брукс:</strong> Прыжок гладиатора теперь длится 0,8 сек, до 5 клеток, через стены, с уроном 800 при приземлении.',
-                    '<strong>Брукс:</strong> Боевая арена получила выезжающие стены, толкание к центру, отбрасывание снаружи и урон 500.',
-                    '<strong>Брукс:</strong> Пассивка «Огонёк» работает по стенам арены.',
-                    '<strong>Брукс:</strong> Бот ослаблен: реже решает, делает паузы между сериями.',
-                    '<strong>Рейко (новый боец):</strong> ReikoDef и ReikoBot.',
-                    '<strong>Рейко:</strong> Рикошет без лимита, каждый третий выстрел оглушает.',
-                    '<strong>Рейко:</strong> Метка: ульта до смерти цели, «Быстрая метка» на 5 сек.',
-                    '<strong>Рейко:</strong> «Не убежишь» с самонаведением после рикошета.',
-                    '<strong>Рейко:</strong> Конденсатор: F, затем ПКМ, отпустил и выстрел.',
-                    '<strong>Рейко:</strong> Пассивки «Высокое напряжение» и «Цепной заряд».',
-                    '<strong>Рейко:</strong> Карточка и детали в панели выбора, бот в BotPool, ПКМ передаётся в онлайн-пакете.',
-                    'Скорость всех бойцов снижена на 15%.',
-                    'Карта увеличена вдвое (64×36 клеток), стены склеены в большие прямоугольники.',
-                    'Камера следует за игроком и приближена, прицел считается через камеру.',
-                    'Матч длится 10 минут. Побеждает тот, у кого больше киллов, при равенстве ничья.',
-                    'Возрождение через 3 сек.',
-                    'После 3 сек без урона HP восстанавливается на 5% в секунду.',
-                    'Вверху экрана показаны киллы и таймер, при смерти отсчёт возрождения.',
-                    'Сервер (Program.cs) обновлён: киллы, респавн, таймер матча, DRAW, KILLS. NetworkManager получил события Draw и KillsChanged.',
-                    'Убран пакет SkiaSharp.Views.Uno, который ломал генерацию XAML.',
-                    'Исправлены ошибки в DrawWalls и скобки в BattlePanel.',
-                    'Исправлено чтение дат профиля из Firestore (createdAt, lastStreakClaimDate, nicknameLastChangedAt, lastLoginDate, lastActiveAt).',
-                    'NormalizeProfile больше не сбрасывает Рейко на Прузека. Проверка идёт по FighterRegistry.',
-                    'В новом профиле исправлено значение с «pruzhek» на «pruzek».',
-                    'Ежедневная серия: награда раз в сутки по UTC, время с серверов Google (ServerClock).',
-                    'Без связи с сервером награда не выдаётся, кнопка CLAIM неактивна.',
-                    'Пропущенный день обнуляет серию.',
-                    'Смена ника: окно с вводом вместо заглушки, бесплатно раз в 30 дней (первая бесплатно).',
-                    'Досрочная смена ника стоит 100 монет.',
-                    'Счётчик боёв: FighterMatches[боец] и TotalMatches растут на 1 после боя (с ботом тоже).',
-                    'Ранг (щит) меняется по порогам (0, 10, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000). RankSystem.cs.',
-                    'Награды за вехи: 10 боёв — 100 монет, 50 боёв — 5 кристаллов, 100 боёв — 1000 монет.',
-                    'Всё сохраняется локально и в облако.',
-                    'PLAYTIME растёт раз в минуту и сохраняется.',
-                    'Ранг и число боёв показываются в панели выбора бойца (на карточке и в деталях) и в главном меню.',
-                    'Правила Firestore (необязательно): доступ только к своему профилю, счётчики не могут уменьшаться.'
-                ],
-                changelog_001: [
-                    'Есть меню и функциональный интерфейс.',
-                    'Есть подключение к онлайн-серверу!'
-                ]
-            },
-            en: {
-                hero_title: 'Hi! I am a developer<br>and content creator.',
-                hero_desc: 'I make games, stream on YouTube, and create videos for TikTok. Welcome to my official website!',
-                hero_cta: 'View Projects',
-                projects_title: 'Projects',
-                projects_subtitle: 'My games and current developments',
-                copy_github: 'Copy GitHub',
-                tag_alpha: 'Alpha',
-                tag_beta: 'Beta',
-                tag_release: 'Release',
-                blr_desc: 'My current game project. A dynamic action game with unique fighters and mechanics.',
-                project2_title: 'Project 2',
-                project2_desc: 'The description of the second project is in development. Release information will appear here soon.',
-                project3_title: 'Project 3',
-                project3_desc: 'The description of the third project is in development. Stay tuned for updates.',
-                date_today: 'Today',
-                date_earlier: 'Earlier',
-                changelog_label: 'CHANGELOG:',
-                no_releases: 'No releases yet',
-                no_beta: 'No beta versions yet',
-                footer_copy: '© 2026 FoplikFomk. Built with GitHub Pages.',
-                changelog_002: [
-                    '<strong>Fighter animation</strong> is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files <code>{id}_anim.gif</code>. If there is no GIF, nothing breaks.',
-                    'The animation overlay in the menu no longer overlaps fighters.',
-                    'Panels became opaque.',
-                    'Added a "← BACK" button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.',
-                    'Icons <code>{id}_icon.png</code> are on fighter cards.',
-                    'SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.',
-                    '<strong>Pruzek:</strong> "Firmware" replaced with homing ("Homing").',
-                    '<strong>Pruzek:</strong> Removed full ultimate charge for 3 hits.',
-                    '<strong>Pruzek:</strong> Fixed healing passive: OnUpdate was not called in UpdateFighter.',
-                    '<strong>Pruzek:</strong> Online bug: pressing Q without charge no longer activates invisibility for the opponent.',
-                    '<strong>Brooks:</strong> Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.',
-                    '<strong>Brooks:</strong> Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.',
-                    '<strong>Brooks:</strong> "Fire!" passive works on arena walls.',
-                    '<strong>Brooks:</strong> Bot is weakened: decides less often, takes pauses between series.',
-                    '<strong>Reiko (new fighter):</strong> ReikoDef and ReikoBot.',
-                    '<strong>Reiko:</strong> Ricochet without limit, every third shot stuns.',
-                    '<strong>Reiko:</strong> Mark: ultimate until target death, "Quick Mark" for 5 sec.',
-                    '<strong>Reiko:</strong> "You can\'t run" with homing after ricochet.',
-                    '<strong>Reiko:</strong> Capacitor: F, then RMB, release and shoot.',
-                    '<strong>Reiko:</strong> Passives "High Voltage" and "Chain Charge".',
-                    '<strong>Reiko:</strong> Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.',
-                    'Speed of all fighters reduced by 15%.',
-                    'Map doubled (64×36 cells), walls merged into large rectangles.',
-                    'Camera follows the player and is zoomed in, crosshair is calculated through the camera.',
-                    'Match lasts 10 minutes. The one with more kills wins, draw in case of equality.',
-                    'Respawn after 3 sec.',
-                    'After 3 sec without damage, HP regenerates at 5% per second.',
-                    'Kills and timer are shown at the top of the screen, respawn countdown on death.',
-                    'Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.',
-                    'Removed SkiaSharp.Views.Uno package which was breaking XAML generation.',
-                    'Fixed bugs in DrawWalls and brackets in BattlePanel.',
-                    'Fixed reading profile dates from Firestore (createdAt, lastStreakClaimDate, nicknameLastChangedAt, lastLoginDate, lastActiveAt).',
-                    'NormalizeProfile no longer resets Reiko to Pruzek. Check is done via FighterRegistry.',
-                    'Fixed default value in new profile from "pruzhek" to "pruzek".',
-                    'Daily streak: reward once per day by UTC, time from Google servers (ServerClock).',
-                    'No reward without server connection, CLAIM button disabled.',
-                    'Missed day resets the streak.',
-                    'Nickname change: input window instead of placeholder, free once every 30 days (first free).',
-                    'Early nickname change costs 100 coins.',
-                    'Match counter: FighterMatches[fighter] and TotalMatches increase by 1 after a match (bot too).',
-                    'Rank (shield) changes by thresholds (0, 10, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000). RankSystem.cs.',
-                    'Milestone rewards: 10 matches — 100 coins, 50 matches — 5 crystals, 100 matches — 1000 coins.',
-                    'Everything is saved locally and in the cloud.',
-                    'PLAYTIME increases every minute and is saved.',
-                    'Rank and match count are shown in the fighter selection panel (on the card and in details) and in the main menu.',
-                    'Firestore rules (optional): access only to own profile, counters cannot decrease.'
-                ],
-                changelog_001: [
-                    'There is a menu and a functional UI.',
-                    'There is a connection to an online server!'
-                ]
-            }
-        };
+const translations = {
+    ru: {
+        hero_title: 'Привет! Я разработчик<br>и создатель контента.',
+        hero_desc: 'Я делаю игры, а также стримлю на YouTube и снимаю видео в TikTok. Добро пожаловать на мой официальный сайт!',
+        hero_cta: 'Смотреть проекты',
+        projects_title: 'Проекты',
+        projects_subtitle: 'Мои игры и текущие разработки',
+        copy_github: 'Копировать GitHub',
+        tag_alpha: 'Alpha',
+        tag_beta: 'Beta',
+        tag_release: 'Release',
+        blr_desc: 'Мой текущий игровой проект. Динамичный экшен с уникальными бойцами и механиками.',
+        project2_title: 'Проект 2',
+        project2_desc: 'Описание второго проекта находится в разработке. Скоро здесь появится информация о релизе.',
+        project3_title: 'Проект 3',
+        project3_desc: 'Описание третьего проекта находится в разработке. Следите за обновлениями.',
+        date_today: 'Сегодня',
+        date_earlier: 'Ранее',
+        changelog_label: 'CHANGELOG:',
+        no_releases: 'Пока нет релизов',
+        no_beta: 'Пока нет бета-версий',
+        footer_copy: '© 2026 FoplikFomk. Сделано на GitHub Pages.',
+
+        // --- Мета ---
+        meta_title: 'Мета',
+        meta_badge: 'Alpha',
+        meta_tier1_role: 'Рикошет / Контроль',
+        meta_tier2_role: 'Прыжок / Урон',
+        meta_tier3_role: 'Самонаведение / Лечение',
+        meta_note: 'Мета обновляется по результатам матчей. Рейко доминирует за счёт рикошета и контроля, Брукс — за счёт мобильности и урона, Прузек стабилен в обороне и лечении.',
+
+        // --- Изменения баланса ---
+        balance_title: 'Изменения баланса',
+        balance_badge: 'v0.0.2',
+        balance_list: [
+            '<strong>Reiko:</strong> Рикошет без лимита, каждый третий выстрел оглушает — сильный контроль на дистанции.',
+            '<strong>Brooks:</strong> Прыжок гладиатора: 0.8 сек, до 5 клеток, через стены, 800 урона при приземлении.',
+            '<strong>Pruzek:</strong> «Прошивка» заменена на самонаведение, убрана полная зарядка ульты за 3 попадания.',
+            '<strong>Все бойцы:</strong> скорость снижена на 15%, карта увеличена вдвое (64×36).'
+        ],
+
+        // --- Чейнджлоги ---
+        changelog_002: [
+            '<strong>Анимация</strong> бойца теперь в меню и в панели деталей. Новая GIF-система: GifClip.cs и GifPlayer.cs на SkiaSharp, файлы <code>{id}_anim.gif</code>. Если GIF нет, ничего не ломается.',
+            'Оверлей анимации в меню больше не накладывает бойцов друг на друга.',
+            'Панели стали непрозрачными.',
+            'В панели деталей добавлены кнопка «← НАЗАД» и выбор способности на E (ability1 или ability2) и пассивки. Выбор гаджета убран, на F у каждого бойца один гаджет.',
+            'Иконки <code>{id}_icon.png</code> стоят на карточках бойцов.',
+            'SelectedAbilityId сохраняется локально и в Firestore. Исправлено чтение профиля: боец, пассивка и гаджет больше не сбрасываются после перезапуска.',
+            '<strong>Прузек:</strong> «Прошивка» заменена на самонаведение («Homing»).',
+            '<strong>Прузек:</strong> Убрана полная зарядка ульты за 3 попадания.',
+            '<strong>Прузек:</strong> Починена пассивка лечения: в UpdateFighter не вызывался OnUpdate.',
+            '<strong>Прузек:</strong> Баг онлайн: нажатие Q без заряда больше не включает невидимость у соперника.',
+            '<strong>Брукс:</strong> Прыжок гладиатора теперь длится 0,8 сек, до 5 клеток, через стены, с уроном 800 при приземлении.',
+            '<strong>Брукс:</strong> Боевая арена получила выезжающие стены, толкание к центру, отбрасывание снаружи и урон 500.',
+            '<strong>Брукс:</strong> Пассивка «Огонёк» работает по стенам арены.',
+            '<strong>Брукс:</strong> Бот ослаблен: реже решает, делает паузы между сериями.',
+            '<strong>Рейко (новый боец):</strong> ReikoDef и ReikoBot.',
+            '<strong>Рейко:</strong> Рикошет без лимита, каждый третий выстрел оглушает.',
+            '<strong>Рейко:</strong> Метка: ульта до смерти цели, «Быстрая метка» на 5 сек.',
+            '<strong>Рейко:</strong> «Не убежишь» с самонаведением после рикошета.',
+            '<strong>Рейко:</strong> Конденсатор: F, затем ПКМ, отпустил и выстрел.',
+            '<strong>Рейко:</strong> Пассивки «Высокое напряжение» и «Цепной заряд».',
+            '<strong>Рейко:</strong> Карточка и детали в панели выбора, бот в BotPool, ПКМ передаётся в онлайн-пакете.',
+            'Скорость всех бойцов снижена на 15%.',
+            'Карта увеличена вдвое (64×36 клеток), стены склеены в большие прямоугольники.',
+            'Камера следует за игроком и приближена, прицел считается через камеру.',
+            'Матч длится 10 минут. Побеждает тот, у кого больше киллов, при равенстве ничья.',
+            'Возрождение через 3 сек.',
+            'После 3 сек без урона HP восстанавливается на 5% в секунду.',
+            'Вверху экрана показаны киллы и таймер, при смерти отсчёт возрождения.',
+            'Сервер (Program.cs) обновлён: киллы, респавн, таймер матча, DRAW, KILLS. NetworkManager получил события Draw и KillsChanged.',
+            'Убран пакет SkiaSharp.Views.Uno, который ломал генерацию XAML.',
+            'Исправлены ошибки в DrawWalls и скобки в BattlePanel.',
+            'Исправлено чтение дат профиля из Firestore (createdAt, lastStreakClaimDate, nicknameLastChangedAt, lastLoginDate, lastActiveAt).',
+            'NormalizeProfile больше не сбрасывает Рейко на Прузека. Проверка идёт по FighterRegistry.',
+            'В новом профиле исправлено значение с «pruzhek» на «pruzek».',
+            'Ежедневная серия: награда раз в сутки по UTC, время с серверов Google (ServerClock).',
+            'Без связи с сервером награда не выдаётся, кнопка CLAIM неактивна.',
+            'Пропущенный день обнуляет серию.',
+            'Смена ника: окно с вводом вместо заглушки, бесплатно раз в 30 дней (первая бесплатно).',
+            'Досрочная смена ника стоит 100 монет.',
+            'Счётчик боёв: FighterMatches[боец] и TotalMatches растут на 1 после боя (с ботом тоже).',
+            'Ранг (щит) меняется по порогам (0, 10, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000). RankSystem.cs.',
+            'Награды за вехи: 10 боёв — 100 монет, 50 боёв — 5 кристаллов, 100 боёв — 1000 монет.',
+            'Всё сохраняется локально и в облако.',
+            'PLAYTIME растёт раз в минуту и сохраняется.',
+            'Ранг и число боёв показываются в панели выбора бойца (на карточке и в деталях) и в главном меню.',
+            'Правила Firestore (необязательно): доступ только к своему профилю, счётчики не могут уменьшаться.'
+        ],
+        changelog_001: [
+            'Есть меню и функциональный интерфейс.',
+            'Есть подключение к онлайн-серверу!'
+        ]
+    },
+    en: {
+        hero_title: 'Hi! I am a developer<br>and content creator.',
+        hero_desc: 'I make games, stream on YouTube, and create videos for TikTok. Welcome to my official website!',
+        hero_cta: 'View Projects',
+        projects_title: 'Projects',
+        projects_subtitle: 'My games and current developments',
+        copy_github: 'Copy GitHub',
+        tag_alpha: 'Alpha',
+        tag_beta: 'Beta',
+        tag_release: 'Release',
+        blr_desc: 'My current game project. A dynamic action game with unique fighters and mechanics.',
+        project2_title: 'Project 2',
+        project2_desc: 'The description of the second project is in development. Release information will appear here soon.',
+        project3_title: 'Project 3',
+        project3_desc: 'The description of the third project is in development. Stay tuned for updates.',
+        date_today: 'Today',
+        date_earlier: 'Earlier',
+        changelog_label: 'CHANGELOG:',
+        no_releases: 'No releases yet',
+        no_beta: 'No beta versions yet',
+        footer_copy: '© 2026 FoplikFomk. Built with GitHub Pages.',
+
+        // --- Meta ---
+        meta_title: 'Meta',
+        meta_badge: 'Alpha',
+        meta_tier1_role: 'Ricochet / Control',
+        meta_tier2_role: 'Jump / Damage',
+        meta_tier3_role: 'Homing / Healing',
+        meta_note: 'The meta is updated based on match results. Reiko dominates with ricochet and control, Brooks with mobility and damage, Pruzek is stable in defense and healing.',
+
+        // --- Balance Changes ---
+        balance_title: 'Balance Changes',
+        balance_badge: 'v0.0.2',
+        balance_list: [
+            '<strong>Reiko:</strong> Ricochet without limit, every third shot stuns — strong ranged control.',
+            '<strong>Brooks:</strong> Gladiator jump: 0.8 sec, up to 5 cells, through walls, 800 damage on landing.',
+            '<strong>Pruzek:</strong> "Firmware" replaced with homing, removed full ultimate charge for 3 hits.',
+            '<strong>All fighters:</strong> speed reduced by 15%, map doubled (64×36).'
+        ],
+
+        // --- Changelogs ---
+        changelog_002: [
+            '<strong>Fighter animation</strong> is now in the menu and detail panel. New GIF system: GifClip.cs and GifPlayer.cs based on SkiaSharp, files <code>{id}_anim.gif</code>. If there is no GIF, nothing breaks.',
+            'The animation overlay in the menu no longer overlaps fighters.',
+            'Panels became opaque.',
+            'Added a "← BACK" button and a choice of ability on E (ability1 or ability2) and passive in the detail panel. Gadget selection removed, on F each fighter has one gadget.',
+            'Icons <code>{id}_icon.png</code> are on fighter cards.',
+            'SelectedAbilityId is saved locally and in Firestore. Fixed profile reading: fighter, passive, and gadget are no longer reset after restart.',
+            '<strong>Pruzek:</strong> "Firmware" replaced with homing ("Homing").',
+            '<strong>Pruzek:</strong> Removed full ultimate charge for 3 hits.',
+            '<strong>Pruzek:</strong> Fixed healing passive: OnUpdate was not called in UpdateFighter.',
+            '<strong>Pruzek:</strong> Online bug: pressing Q without charge no longer activates invisibility for the opponent.',
+            '<strong>Brooks:</strong> Gladiator jump now lasts 0.8 sec, up to 5 cells, through walls, with 800 damage on landing.',
+            '<strong>Brooks:</strong> Battle Arena received rising walls, push to center, knockback from outside, and 500 damage.',
+            '<strong>Brooks:</strong> "Fire!" passive works on arena walls.',
+            '<strong>Brooks:</strong> Bot is weakened: decides less often, takes pauses between series.',
+            '<strong>Reiko (new fighter):</strong> ReikoDef and ReikoBot.',
+            '<strong>Reiko:</strong> Ricochet without limit, every third shot stuns.',
+            '<strong>Reiko:</strong> Mark: ultimate until target death, "Quick Mark" for 5 sec.',
+            '<strong>Reiko:</strong> "You can\'t run" with homing after ricochet.',
+            '<strong>Reiko:</strong> Capacitor: F, then RMB, release and shoot.',
+            '<strong>Reiko:</strong> Passives "High Voltage" and "Chain Charge".',
+            '<strong>Reiko:</strong> Card and details in the selection panel, bot in BotPool, RMB is transmitted in the online packet.',
+            'Speed of all fighters reduced by 15%.',
+            'Map doubled (64×36 cells), walls merged into large rectangles.',
+            'Camera follows the player and is zoomed in, crosshair is calculated through the camera.',
+            'Match lasts 10 minutes. The one with more kills wins, draw in case of equality.',
+            'Respawn after 3 sec.',
+            'After 3 sec without damage, HP regenerates at 5% per second.',
+            'Kills and timer are shown at the top of the screen, respawn countdown on death.',
+            'Server (Program.cs) updated: kills, respawn, match timer, DRAW, KILLS. NetworkManager received Draw and KillsChanged events.',
+            'Removed SkiaSharp.Views.Uno package which was breaking XAML generation.',
+            'Fixed bugs in DrawWalls and brackets in BattlePanel.',
+            'Fixed reading profile dates from Firestore (createdAt, lastStreakClaimDate, nicknameLastChangedAt, lastLoginDate, lastActiveAt).',
+            'NormalizeProfile no longer resets Reiko to Pruzek. Check is done via FighterRegistry.',
+            'Fixed default value in new profile from "pruzhek" to "pruzek".',
+            'Daily streak: reward once per day by UTC, time from Google servers (ServerClock).',
+            'No reward without server connection, CLAIM button disabled.',
+            'Missed day resets the streak.',
+            'Nickname change: input window instead of placeholder, free once every 30 days (first free).',
+            'Early nickname change costs 100 coins.',
+            'Match counter: FighterMatches[fighter] and TotalMatches increase by 1 after a match (bot too).',
+            'Rank (shield) changes by thresholds (0, 10, 50, 100, 200, 300, 500, 1000, 2000, 3000, 5000, 10000). RankSystem.cs.',
+            'Milestone rewards: 10 matches — 100 coins, 50 matches — 5 crystals, 100 matches — 1000 coins.',
+            'Everything is saved locally and in the cloud.',
+            'PLAYTIME increases every minute and is saved.',
+            'Rank and match count are shown in the fighter selection panel (on the card and in details) and in the main menu.',
+            'Firestore rules (optional): access only to own profile, counters cannot decrease.'
+        ],
+        changelog_001: [
+            'There is a menu and a functional UI.',
+            'There is a connection to an online server!'
+        ]
+    }
+};
 
         let currentLang = localStorage.getItem('lang') || 'ru';
 
@@ -812,6 +1024,7 @@
 
             renderChangelogList('changelog_002', translations[lang].changelog_002);
             renderChangelogList('changelog_001', translations[lang].changelog_001);
+            renderChangelogList('balance_list', translations[lang].balance_list);
         }
 
         function renderChangelogList(key, items) {
